@@ -1,0 +1,16 @@
+{
+  "name": "poience-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "POIENCE static website. Edit src/ and tools/, then run npm run build.",
+  "scripts": {
+    "minify": "node tools/minify.js",
+    "build": "node tools/minify.js && node tools/build.js",
+    "validate": "node tools/validate.js",
+    "check": "node tools/minify.js && node tools/build.js && node tools/validate.js"
+  },
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "terser": "^5.36.0"
+  }
+}

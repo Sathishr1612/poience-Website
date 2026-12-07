@@ -1,0 +1,12 @@
+# Private client material must never be committed (keep it in the sibling Porva-Reference folder)
+reference-documents/
+_private/
+*.pdf
+*.pptx
+*.zip
+*.mp4
+*.mov
+# the one web-optimised testimonial video is allowed
+!assets/videos/poience-customer-testimonial.mp4
+*.docx
+node_modules/
