@@ -6496,3 +6496,11 @@ a.ctile:hover { transform: translateY(-4px); color: var(--ink); box-shadow: 0 26
   .call-fab:hover span.call-fab__n, .call-fab:focus-visible span.call-fab__n, .call-fab.is-copied span.call-fab__n { opacity: 1; transform: translate(0, -50%); }
   .call-fab.is-copied span.call-fab__n { color: var(--copper-light); }
 }
+
+/* "A closer look": the wide sofa photo sits in a tall frame on desktop, so keep the sofa in view */
+.gal__fig--c img { object-position: 74% 50%; }
+@media (max-width: 860px) { .gal__fig--c img { object-position: 60% 50%; } }
+.gal__fig--c img { object-position: 46% 50%; }
+@media (max-width: 860px) { .gal__fig--c img { object-position: 50% 50%; } }
+.gal__fig--c img { object-position: 21% 50%; }
+@media (max-width: 860px) { .gal__fig--c img { object-position: 50% 58%; } }

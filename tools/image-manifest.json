@@ -19,11 +19,6 @@
   "h": 1600,
   "v": []
  },
- "poience-images/blue-sofa-living-room": {
-  "w": 1200,
-  "h": 1600,
-  "v": []
- },
  "poience-images/blue-tiled-bathroom": {
   "w": 1200,
   "h": 1600,
@@ -177,6 +172,16 @@
  "poience-images/earn-while-you-exit-tenant-moving-out-banner": {
   "w": 1967,
   "h": 799,
+  "v": []
+ },
+ "poience-images/kitchen-breakfast-bar-white-stools": {
+  "w": 1086,
+  "h": 1448,
+  "v": []
+ },
+ "poience-images/furnished-bedroom-turquoise-floral-bed-bright": {
+  "w": 1448,
+  "h": 1086,
   "v": []
  }
 }
