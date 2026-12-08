@@ -6481,3 +6481,18 @@ a.ctile:hover { transform: translateY(-4px); color: var(--ink); box-shadow: 0 26
 
 /* Soft anchor scrolling (menu links, "back to top"), unless the visitor asked for reduced motion */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Desktop call button v2: a round button like WhatsApp; the number slides out beside it on hover (click copies it) */
+@media (min-width: 901px) and (hover: hover) {
+  .call-fab { width: 56px; height: 56px; padding: 0; border-radius: 50%; gap: 0; border: 1.5px solid rgba(237, 183, 149, .55); }
+  .call-fab svg { width: 24px; height: 24px; }
+  .call-fab span.call-fab__n {
+    position: absolute; right: calc(100% + 14px); top: 50%; left: auto; width: auto; height: auto; overflow: visible; clip: auto;
+    padding: 11px 18px; border-radius: 14px; background: var(--navy); color: var(--ivory); font-size: 15px; font-weight: 600; letter-spacing: .01em; white-space: nowrap;
+    box-shadow: 0 14px 30px -12px rgba(8, 12, 22, .55);
+    opacity: 0; transform: translate(10px, -50%); pointer-events: none;
+    transition: opacity .25s ease, transform .35s var(--ease-out);
+  }
+  .call-fab:hover span.call-fab__n, .call-fab:focus-visible span.call-fab__n, .call-fab.is-copied span.call-fab__n { opacity: 1; transform: translate(0, -50%); }
+  .call-fab.is-copied span.call-fab__n { color: var(--copper-light); }
+}
