@@ -6,6 +6,15 @@
   doc.classList.add('js');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Scroll-driven sections only do work while they are within one screen of the viewport (keeps scrolling smooth on slower phones) */
+  window.POIENCE_gate = function (el, fn) {
+    var near = true;
+    if (el && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { var now = es[es.length - 1].isIntersecting; if (now && !near) { near = true; fn(); } near = now; }, { rootMargin: '100% 0px 100% 0px' }).observe(el);
+    }
+    return function () { if (near) return fn.apply(this, arguments); };
+  };
+
   /* ---------- Header: scrolled state + mobile menu ---------- */
   var header = document.querySelector('.site-header');
   var toggle = document.querySelector('.menu-toggle');
@@ -173,7 +182,7 @@
     dots.forEach(function (d, i) { d.addEventListener('click', function () { vp.scrollTo({ left: cards[i].offsetLeft - 20, behavior: reduceMotion ? 'auto' : 'smooth' }); }); });
     vp.addEventListener('scroll', dotSync, { passive: true });
     dotSync();
-    window.addEventListener('scroll', hsMeasure, { passive: true });
+    window.addEventListener('scroll', window.POIENCE_gate(hs, hsMeasure), { passive: true });
     window.addEventListener('resize', hsMeasure);
     hsMeasure();
   }
@@ -191,7 +200,7 @@
       hSteps.forEach(function (s, i) { s.classList.toggle('is-on', mids[i] <= lr.top + lr.height * p + 2); });
       how.classList.toggle('is-done', p > 0.98);
     };
-    window.addEventListener('scroll', howUpdate, { passive: true });
+    window.addEventListener('scroll', window.POIENCE_gate(how, howUpdate), { passive: true });
     window.addEventListener('resize', howUpdate);
     (window.requestAnimationFrame || setTimeout)(howUpdate);
   }
@@ -343,7 +352,7 @@
       lastIdx = idx;
     }
   }
-  window.addEventListener('scroll', measure, { passive: true });
+  window.addEventListener('scroll', window.POIENCE_gate(story, measure), { passive: true });
   window.addEventListener('resize', measure);
   measure();
   render(0);
@@ -394,7 +403,7 @@
     });
   });
 
-  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('scroll', window.POIENCE_gate(cards[0].closest('section') || cards[0], req), { passive: true });
   window.addEventListener('resize', req);
   update();
 })();
@@ -437,7 +446,7 @@
     });
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('scroll', window.POIENCE_gate(sec, req), { passive: true });
   window.addEventListener('resize', req);
   update();
 })();
@@ -494,7 +503,7 @@
     });
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('scroll', window.POIENCE_gate(sec, req), { passive: true });
   window.addEventListener('resize', req);
   update();
 })();
@@ -511,7 +520,7 @@
     document.body.classList.toggle('hs-on', window.innerWidth <= 860 && r.top < vh * 0.3 && r.bottom > vh * 0.7);
   }
   function q() { if (!t) { t = true; requestAnimationFrame(u); } }
-  window.addEventListener('scroll', q, { passive: true });
+  window.addEventListener('scroll', window.POIENCE_gate(hs, q), { passive: true });
   window.addEventListener('resize', q);
   u();
 })();
@@ -541,7 +550,7 @@
     });
   }
   function q() { if (!t) { t = true; requestAnimationFrame(u); } }
-  window.addEventListener('scroll', q, { passive: true });
+  window.addEventListener('scroll', window.POIENCE_gate(wrap, q), { passive: true });
   window.addEventListener('resize', q);
   u();
 })();
@@ -569,7 +578,7 @@
     if (frame) frame.style.transform = 'translate3d(' + (-k * 50).toFixed(1) + 'px,' + (drift * 0.06).toFixed(1) + 'px,0)';
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('scroll', window.POIENCE_gate(art, req), { passive: true });
   window.addEventListener('resize', req);
   update();
 })();
