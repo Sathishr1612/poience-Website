@@ -142,7 +142,7 @@ const pagesSvc = [
     desc: 'Moving out? Register your notice period with POIENCE, help find the next tenant and earn eligible referral incentives on successful rentals.',
     eyebrow: 'Earn While You Exit', h1: 'Planning to move out? <em>Inform us about your notice period.</em>',
     lead: 'Your move-out date creates an opportunity to plan the next rental cycle. POIENCE coordinates your property transition, and eligible tenants can earn referral incentives.',
-    img: 'poience-images/bedroom-turquoise-floral-bedding', imgalt: 'Apartment bedroom with a double bed and floral bedding', cta: 'Register My Notice Period',
+    img: 'poience-images/earn-while-you-exit-tenant-moving-out-banner', imgalt: 'A couple signing papers among moving boxes while planning to move out', cta: 'Register My Notice Period',
     what_h: 'A smoother exit, and a chance to earn.', what: 'POIENCE helps coordinate your property transition by informing the owner, managing prospective tenant enquiries and facilitating property visits. Eligible tenants can also earn referral incentives by introducing prospective tenants.',
     who: ['Tenants who have given or are about to give notice', 'Tenants who want the property to be ready for the next occupant', 'Tenants who know someone who could take the property'],
     incl_h: 'What POIENCE does.',
@@ -217,7 +217,7 @@ function forOwners() {
   ];
   const icons = ['home', 'search', 'key', 'doc', 'wrench'];
   const optHtml = pathCards(opts.map((o, i) => o.concat(icons[i])), 'owner');
-  let body = hero({ qtype: 'owner-registration', strip: [['search', 'Due diligence', 'Owner and tenant checks'], ['key', 'Dedicated manager', 'One point of contact'], ['home', 'Regular visits', 'Updates through agreed channels'], ['doc', 'Bills and invoices', 'Electricity bills and property taxes']], img: 'poience-images/vivid-wetland-cityscape-mountains-view', alt: 'Green wetland and city skyline under a blue sky seen from a high floor', eyebrow: 'For Owners', h1: 'Own a property? <em>Let\'s make managing it easier.</em>',
+  let body = hero({ qtype: 'owner-registration', strip: [['search', 'Due diligence', 'Owner and tenant checks'], ['key', 'Dedicated manager', 'One point of contact'], ['home', 'Regular visits', 'Updates through agreed channels'], ['doc', 'Bills and invoices', 'Electricity bills and property taxes']], img: 'poience-images/for-owners-property-owner-balcony-banner', alt: 'A property owner on an apartment balcony overlooking the Chennai skyline with a tablet', eyebrow: 'For Owners', h1: 'Own a property? <em>Let\'s make managing it easier.</em>',
     lead: 'Whether you plan to rent out a vacant apartment, evaluate your property\'s rental potential or get help managing an occupied property, POIENCE supports you throughout the rental lifecycle.',
     buttons: [['Register My Property', enq('owner-registration'), 'cta-owner-hero'], ['Assess My Property', enq('property-assessment')]] });
   body += section(`${head2('Choose what you need', 'Five ways POIENCE <em>supports owners.</em>', '', true)}${optHtml}`);
@@ -235,7 +235,7 @@ function forTenants() {
     ['I have a maintenance issue', 'Get assistance with plumbing, electrical, cleaning, painting and appliance maintenance.', 'Raise a Maintenance Request', enq('property-maintenance', '&role=tenant')],
     ['I need an exit valuation', 'Get a detailed report on property condition, damages and repair requirements.', 'Book My Exit Valuation', enq('exit-valuation', '&role=tenant')]
   ];
-  let body = hero({ qtype: 'tenant-home', strip: [['home', 'Find a home', 'Share your budget and area'], ['key', 'Notice period', 'We coordinate your exit'], ['check', 'Maintenance help', 'Plumbing, electrical and more'], ['doc', 'Exit valuation', 'A clear condition report']], img: 'poience-images/blue-sofa-living-room', alt: 'Bright apartment living room with a blue sofa and round table', eyebrow: 'For Tenants', h1: 'Renting a home? <em>We\'re here beyond the keys.</em>',
+  let body = hero({ qtype: 'tenant-home', strip: [['home', 'Find a home', 'Share your budget and area'], ['key', 'Notice period', 'We coordinate your exit'], ['check', 'Maintenance help', 'Plumbing, electrical and more'], ['doc', 'Exit valuation', 'A clear condition report']], img: 'poience-images/for-tenants-couple-finding-rental-home-banner', alt: 'A couple on a blue sofa searching for a rental home on a laptop', eyebrow: 'For Tenants', h1: 'Renting a home? <em>We\'re here beyond the keys.</em>',
     lead: 'Your rental journey involves more than finding a property. POIENCE helps tenants find homes, access maintenance services and manage their rental transitions.',
     buttons: [['Submit My Home Requirement', enq('tenant-home'), 'cta-tenant-hero'], ['Register My Notice Period', enq('notice-period')]] });
   const tAbout = [null, ['earn-while-you-exit.html', 'Earn While You Exit'], ['earn-while-you-exit.html', 'Earn While You Exit'], ['property-maintenance.html', 'Property Maintenance'], ['exit-valuation.html', 'Exit Valuation']];

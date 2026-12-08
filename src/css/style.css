@@ -6436,4 +6436,24 @@ a.ctile:hover { transform: translateY(-4px); color: var(--ink); box-shadow: 0 26
 @media (max-width: 860px) { .hs__hint::after { width: 30px; height: 30px; } }
 
 /* Exit valuation banner: keep the inspector and owner in view on phones and tablets */
-@media (max-width: 900px) { .ph2__pic img[src*="exit-valuation-property-inspection-banner"] { object-position: 78% 50%; } }
+
+/* ===== Phones: banner photo shown in full above the text (no more photo hidden behind the headline) ===== */
+@media (max-width: 700px) {
+  .ph2 { display: block; padding: 0 0 52px; min-height: 0; }
+  .ph2__pic { position: relative; inset: auto; display: block; width: 100%; height: calc(var(--header-h) + min(66vw, 300px)); }
+  .ph2__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .ph2::before { inset: 0 0 auto 0; height: calc(var(--header-h) + min(66vw, 300px)); background: linear-gradient(180deg, rgba(14, 22, 38, .6) 0%, rgba(14, 22, 38, 0) 36%, rgba(14, 22, 38, 0) 55%, var(--navy-deep) 100%); }
+  .ph2__in { padding-top: 4px; }
+  .ph2__pic img[src*="exit-valuation-property-inspection-banner"] { object-position: 68% 40%; }
+  .ph2__pic img[src*="for-owners-property-owner-balcony-banner"] { object-position: 88% 40%; }
+  .ph2__pic img[src*="rental-management-property-viewing-banner"] { object-position: 82% 40%; }
+  .ph2__pic img[src*="property-management-owner-consultation-banner"] { object-position: 86% 40%; }
+  .ph2__pic img[src*="property-assessment-rental-potential-banner"] { object-position: 90% 40%; }
+  .ph2__pic img[src*="property-maintenance-plumber-repair-banner"] { object-position: 88% 40%; }
+  .ph2__pic img[src*="products-furnished-living-room-green-sofa-banner"] { object-position: 90% 50%; }
+  .ph2__pic img[src*="for-tenants-couple-finding-rental-home-banner"] { object-position: 85% 40%; }
+  .ph2__pic img[src*="earn-while-you-exit-tenant-moving-out-banner"] { object-position: 88% 40%; }
+}
+
+/* Header over a photo: the fade gradient must not tile into the 1px border (it drew a navy hairline under the header) */
+.site-header--overlay { background-repeat: no-repeat; background-origin: border-box; border-bottom-width: 0; }
