@@ -113,5 +113,60 @@
   "w": 991,
   "h": 1448,
   "v": []
+ },
+ "poience-images/plumber-repairing-kitchen-sink-pipe": {
+  "w": 1280,
+  "h": 853,
+  "v": []
+ },
+ "poience-images/property-rental-key-handover": {
+  "w": 1000,
+  "h": 1098,
+  "v": []
+ },
+ "poience-images/tenant-handing-over-keys-while-moving-out": {
+  "w": 1280,
+  "h": 960,
+  "v": []
+ },
+ "poience-images/vacant-apartment-floor-cleaning": {
+  "w": 1280,
+  "h": 960,
+  "v": []
+ },
+ "poience-images/exit-evaluation-property-inspection": {
+  "w": 1198,
+  "h": 1313,
+  "v": []
+ },
+ "poience-images/exit-valuation-property-inspection-banner": {
+  "w": 1672,
+  "h": 941,
+  "v": []
+ },
+ "poience-images/property-management-owner-consultation-banner": {
+  "w": 1967,
+  "h": 799,
+  "v": []
+ },
+ "poience-images/property-maintenance-plumber-repair-banner": {
+  "w": 1967,
+  "h": 799,
+  "v": []
+ },
+ "poience-images/property-assessment-rental-potential-banner": {
+  "w": 1916,
+  "h": 821,
+  "v": []
+ },
+ "poience-images/rental-management-property-viewing-banner": {
+  "w": 1967,
+  "h": 799,
+  "v": []
+ },
+ "poience-images/products-furnished-living-room-green-sofa-banner": {
+  "w": 1967,
+  "h": 799,
+  "v": []
  }
 }

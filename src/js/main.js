@@ -419,9 +419,10 @@
     var r = sec.getBoundingClientRect();
     var total = sec.offsetHeight - window.innerHeight;
     var p = clamp(-r.top / total);
-    var spread = ease(clamp(p / 0.55));
-    var drift = clamp((p - 0.55) / 0.45);
     var wide = window.innerWidth > 860;
+    var end = wide ? 0.55 : 0.8; /* phones: finish the spread earlier so there is no dead scroll */
+    var spread = ease(clamp(p / end));
+    var drift = clamp((p - end) / (1 - end));
     var rr = row.getBoundingClientRect();
     var mx = rr.left + rr.width / 2, my = rr.top + rr.height / 2;
     figs.forEach(function (f, i) {
@@ -620,4 +621,26 @@
     if (on) home.removeAttribute('aria-current'); else home.setAttribute('aria-current', 'page');
     tst.forEach(function (a) { if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   }, { rootMargin: '-45% 0px -45% 0px' }).observe(sec);
+})();
+
+/* Desktop call button: show and copy the number (browsers cannot place a call); phones keep the tel: link */
+(function () {
+  'use strict';
+  var fab = document.querySelector('.call-fab');
+  if (!fab || !window.matchMedia) return;
+  var desktop = window.matchMedia('(min-width: 901px) and (hover: hover)');
+  var label = fab.querySelector('.call-fab__n');
+  if (!label) return;
+  var number = label.textContent, timer;
+  fab.addEventListener('click', function (e) {
+    if (!desktop.matches) return;
+    e.preventDefault();
+    function done() {
+      label.textContent = 'Number copied'; fab.classList.add('is-copied');
+      clearTimeout(timer);
+      timer = setTimeout(function () { label.textContent = number; fab.classList.remove('is-copied'); }, 1800);
+    }
+    /* if copying is blocked the number is already on screen, so nothing else is needed */
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(number.split(" ").join("")).then(done, function () {});
+  });
 })();

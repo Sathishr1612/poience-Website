@@ -88,7 +88,7 @@ const pagesSvc = [
     desc: 'Rental management for property owners in Chennai: tenant sourcing, owner and tenant due diligence, onboarding, rent handling when required and vacancy support.',
     eyebrow: 'Rental Management', h1: 'Find the right tenant. <em>Rent your property with confidence.</em>',
     lead: 'Find suitable tenants through structured property marketing, enquiries, visits and onboarding, with due diligence on both owner and tenant.',
-    img: 'poience-images/living-room-green-sofa', imgalt: 'Apartment living room with a green sofa and a cane chair', cta: 'Register My Property',
+    img: 'poience-images/rental-management-property-viewing-banner', imgalt: 'A POIENCE property manager showing a vacant apartment to a prospective tenant family', cta: 'Register My Property',
     what_h: 'Rental operations, handled for you.', what: 'Renting a property involves marketing, enquiries, visits, screening and onboarding. POIENCE coordinates these activities so owners are not managing each step alone.',
     who: ['Owners with a vacant apartment, independent house or other property to rent', 'Owners living in another city or country', 'Owners who want structured tenant sourcing and onboarding', 'Owners who want support when a tenant vacates'],
     incl_h: 'From first enquiry to a settled tenant.',
@@ -107,7 +107,7 @@ const pagesSvc = [
     desc: 'Complete property management in Chennai: a dedicated property manager, regular visits, bills and invoices, rent follow-ups and maintenance coordination for owners.',
     eyebrow: 'Property Management', h1: 'Let POIENCE <em>manage your property.</em>',
     lead: 'Get assistance with rental operations, tenant coordination, maintenance and property-related follow-ups, whether you live in Chennai or elsewhere.',
-    img: 'poience-images/living-room-yellow-walls-recliner', imgalt: 'Furnished apartment living room with yellow walls and a recliner sofa', cta: 'Request Property Management',
+    img: 'poience-images/property-management-owner-consultation-banner', imgalt: 'A POIENCE property manager reviewing property management details on a tablet with a couple', cta: 'Request Property Management',
     what_h: 'Ongoing care for an occupied or vacant property.', what: 'A rental property needs attention long after the tenant moves in. Property management brings tenant coordination, maintenance and follow-ups under one team.',
     who: ['Owners who do not want to manage the property day to day', 'Non-resident owners and owners based outside Chennai', 'Owners of occupied properties who need tenant coordination and follow-ups', 'Owners of vacant properties who want them kept in order'],
     incl_h: 'What property management can cover.',
@@ -125,7 +125,7 @@ const pagesSvc = [
     desc: 'Know your rental property\'s potential: a market-based assessment with comparable rents, estimated monthly rent, time to find a tenant and tips to improve prospects.',
     eyebrow: 'Property Assessment', h1: 'Know your property\'s rental potential <em>before you rent.</em>',
     lead: 'Not sure how much rent your property can generate or how long it might take to find a tenant? POIENCE evaluates your property against current market conditions and comparable rental properties.',
-    img: 'poience-images/bright-hallway-tiled-floor', imgalt: 'Empty apartment hallway with a tiled floor and open doors', cta: 'Get My Property Assessed',
+    img: 'poience-images/property-assessment-rental-potential-banner', imgalt: 'A POIENCE property assessor presenting an empty apartment to the owner', cta: 'Get My Property Assessed',
     what_h: 'A structured, market-based rental assessment.', what: 'POIENCE evaluates your property against current market conditions and comparable rental properties to provide a structured rental assessment.',
     who: ['Owners planning to rent a vacant property', 'Owners unsure what rent is achievable', 'Owners whose property has been vacant for some time', 'Owners who want to improve their property\'s rental prospects'],
     incl_h: 'What the report includes.',
@@ -160,7 +160,7 @@ const pagesSvc = [
     eyebrow: 'Exit Valuation', h1: 'Know exactly what your property needs <em>before the handover.</em>',
     lead: 'Tenant exits can involve questions about damage, painting, cleaning, fixtures and repairs. POIENCE provides a structured exit evaluation to document the property\'s condition.',
     strip: [['doc', 'Walls and painting', 'Stains, scratches and cracks'], ['key', 'Electrical and plumbing', 'Fittings, taps and leakage'], ['home', 'Civil work', 'Tiles, plaster and surfaces'], ['check', 'Appliances and fixtures', 'AC, fridge, doors and wardrobes']],
-    img: 'poience-images/bedroom-with-built-in-wardrobe', imgalt: 'Vacant apartment room with a built-in wardrobe', cta: 'Book My Exit Valuation',
+    img: 'poience-images/exit-valuation-property-inspection-banner', imgalt: 'A POIENCE property inspector checking the window of an empty apartment while the owner looks on', cta: 'Book My Exit Valuation',
     what_h: 'A documented condition report for handover.', what: 'POIENCE documents the property\'s condition and identifies the work required before the next occupancy.',
     who: ['Owners whose tenant is about to vacate', 'Tenants who want a documented handover', 'Owners preparing a property for the next occupancy'],
     incl_h: 'What is inspected.', inclHtml: deflist([['Walls and painting', 'Stains, scratches, cracks and repainting requirements.'], ['Electrical', 'Switches, lights, sockets and electrical fixtures.'], ['Plumbing', 'Taps, pipes, leakage and sanitary fittings.'], ['Civil work', 'Tiles, plastering, cracks and surface damage.'], ['Appliances', 'AC, fridge, washing machine and other provided appliances.'], ['Fixtures and furniture', 'Doors, windows, wardrobes, fittings and furniture.'], ['Cleaning', 'Kitchen, bathroom and overall property condition.']]),
@@ -192,7 +192,7 @@ function maintenancePage() {
     eyebrow: 'Property Maintenance', h1: 'One property. Multiple maintenance needs. <em>One point of coordination.</em>',
     lead: 'POIENCE coordinates property maintenance through a network of professionals to help keep properties functional and ready for occupancy.',
     strip: [['home', 'Painting and cleaning', 'Fresh walls, spotless rooms'], ['key', 'Electrical and plumbing', 'Repairs and fittings'], ['doc', 'Civil work and carpentry', 'Tiles, plaster, wardrobes'], ['check', 'Appliances and AC', 'Servicing and installation']],
-    img: 'poience-images/bright-hallway-tiled-floor', imgalt: 'Bright apartment hallway with a tiled floor, pendant lights and open doors', cta: 'Request Property Maintenance',
+    img: 'poience-images/property-maintenance-plumber-repair-banner', imgalt: 'A POIENCE plumber repairing a kitchen sink pipe while the owners watch', cta: 'Request Property Maintenance',
     what_h: 'Maintenance for owners and tenants.', what: 'Owners can request cleaning, painting, repairs and other work to prepare vacant properties for rental, and tenants can raise maintenance requests for the property they live in.',
     who: ['Owners preparing a vacant property for rent', 'Tenants with a plumbing, electrical, cleaning, painting or appliance issue', 'Owners who want one team to coordinate several repairs'],
     incl_h: 'Maintenance categories.', inclHtml: catHtml,
@@ -272,7 +272,7 @@ function products() {
     ['Furniture', 'Furniture for your home.'], ['Home Appliances', 'Home appliances for everyday use.'], ['Kitchen Essentials', 'Kitchen essentials for your property.'], ['Home Accessories', 'Accessories to finish a home.'],
     ['Pre-Owned Furniture', 'Pre-owned furniture, including from tenants who are moving out.'], ['Pre-Owned Appliances', 'Pre-owned home appliances.'], ['Local Services', 'Local service professionals for property needs.']
   ];
-  let body = hero({ qtype: 'product-enquiry', strip: [['home', 'Furniture', 'New and pre-owned'], ['key', 'Home appliances', 'For everyday use'], ['doc', 'Kitchen essentials', 'And home accessories'], ['check', 'Local services', 'Trusted professionals']], img: 'poience-images/living-room-yellow-walls-recliner', alt: 'Bright yellow living room with a recliner, leather sofa and blue patterned curtain', eyebrow: 'Products & Marketplace', h1: 'Discover products <em>for your home.</em>',
+  let body = hero({ qtype: 'product-enquiry', strip: [['home', 'Furniture', 'New and pre-owned'], ['key', 'Home appliances', 'For everyday use'], ['doc', 'Kitchen essentials', 'And home accessories'], ['check', 'Local services', 'Trusted professionals']], img: 'poience-images/products-furnished-living-room-green-sofa-banner', alt: 'Furnished living room with a green sofa, a cane chair and a wooden TV unit', eyebrow: 'Products & Marketplace', h1: 'Discover products <em>for your home.</em>',
     lead: 'Explore furniture, home appliances, kitchen essentials, home accessories, pre-owned products and local services through the POIENCE marketplace.',
     buttons: [['Enquire About a Product', enq('product-enquiry'), 'cta-products-hero'], ['Join the POIENCE Network', enq('provider-registration')]] });
   body += section(`${head2('Product categories', 'Everything your property <em>needs.</em>', 'The marketplace is a product discovery and enquiry experience. Tell us what you are looking for and the POIENCE team will follow up.')}<div class="cards cards--cat reveal">${cats.map((c, i) => `<a class="card-dark dark" href="${enq('product-enquiry', '&category=' + encodeURIComponent(c[0]))}" data-track="product-${i}"><span class="eyebrow" style="color:var(--copper);margin:0">${String(i + 1).padStart(2, '0')}</span><span class="card-title" style="display:block">${c[0]}</span><span class="muted" style="display:block;margin-bottom:18px">${c[1]}</span><span class="go">Enquire now <span aria-hidden="true">→</span></span></a>`).join('')}</div>`);
