@@ -6543,3 +6543,8 @@ a.ctile:hover { transform: translateY(-4px); color: var(--ink); box-shadow: 0 26
   .hs__body p { font-size: 13px; -webkit-line-clamp: 2; }
 }
 @media (max-width: 345px) { .hs__hint { letter-spacing: .08em; font-size: 10.5px; white-space: nowrap; } .hs__count, .hs__head .hs__meta { white-space: nowrap; } }
+
+/* Service tiles: text stays light on hover (the global link-hover colour turned the title navy on the dark photo) */
+.tile, .tile:hover, .tile:focus-visible { color: #F7F2EA; }
+.tile:hover .tile__t, .tile:focus-visible .tile__t { color: #F7F2EA; }
+.tile:hover .tile__n, .tile:hover .go { color: var(--copper-light); }
