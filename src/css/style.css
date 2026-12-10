@@ -6504,3 +6504,42 @@ a.ctile:hover { transform: translateY(-4px); color: var(--ink); box-shadow: 0 26
 @media (max-width: 860px) { .gal__fig--c img { object-position: 50% 50%; } }
 .gal__fig--c img { object-position: 21% 50%; }
 @media (max-width: 860px) { .gal__fig--c img { object-position: 50% 58%; } }
+
+/* ===== Services strip on phones: proper top spacing under the header and everything fits on short screens ===== */
+@media (max-width: 860px) {
+  :root { --hsh: min(29svh, 270px); }
+  .hs__pin { padding-top: calc(var(--header-h) + 16px); padding-bottom: 14px; gap: 14px; }
+  .hs__head .h2 { font-size: 25px; }
+  .hs__body { padding-top: 22px; }
+}
+@media (max-width: 860px) and (max-height: 780px) {
+  :root { --hsh: min(25svh, 210px); }
+  .hs__pin { gap: 10px; padding-top: calc(var(--header-h) + 12px); }
+  .hs__head .h2 { font-size: 23px; }
+  .hs__count b { font-size: 34px; }
+  .hs__t { font-size: 20px; margin-bottom: 4px; }
+  .hs__body { padding-top: 18px; }
+  .hs__body p { font-size: 14px; line-height: 1.45; margin-bottom: 10px; }
+  .hs__go.btn { --kh: 38px; min-height: 42px; font-size: 14px; }
+}
+@media (max-width: 860px) and (max-height: 660px) {
+  :root { --hsh: min(21svh, 150px); }
+  .hs__pin { gap: 8px; padding-top: calc(var(--header-h) + 10px); }
+  .hs__head .h2 { font-size: 21px; }
+  .hs__head .eyebrow { margin-bottom: 4px; }
+  .hs__count { font-size: 18px; }
+  .hs__count b { font-size: 28px; }
+  .hs__body { padding-top: 14px; }
+  .hs__body p { font-size: 13.5px; line-height: 1.4; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hs__go.btn { --kh: 34px; min-height: 38px; font-size: 13.5px; }
+}
+@media (max-width: 860px) and (max-height: 580px) {
+  :root { --hsh: min(19svh, 110px); }
+  .hs__pin { gap: 6px; padding-top: calc(var(--header-h) + 6px); }
+  .hs__head .h2 { font-size: 19px; }
+  .hs__count b { font-size: 24px; }
+  .hs__body { padding-top: 10px; }
+  .hs__t { font-size: 18px; }
+  .hs__body p { font-size: 13px; -webkit-line-clamp: 2; }
+}
+@media (max-width: 345px) { .hs__hint { letter-spacing: .08em; font-size: 10.5px; white-space: nowrap; } .hs__count, .hs__head .hs__meta { white-space: nowrap; } }
