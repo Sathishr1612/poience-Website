@@ -41,7 +41,7 @@
       if (anim) cancelAnimationFrame(anim);
       (function frame(t) {
         var k = Math.min(1, (t - t0) / dur);
-        k = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        k = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;      // starts moving at once, settles softly
         jump(y0 + dist * k);
         if (t - t0 < dur) anim = requestAnimationFrame(frame); else { jump(y); animating = false; anim = null; }
       })(t0);
@@ -263,7 +263,7 @@
         /* phones: settle on each card, then glide to the next */
         var stops = tg.slice(); if (stops[stops.length - 1] < max - 1) stops.push(max);
         var u = hsCur * (stops.length - 1), si = Math.min(stops.length - 2, Math.floor(u)), f = u - si;
-        var g = Math.max(0, Math.min(1, (f - 0.3) / 0.4)); g = g < 0.5 ? 4 * g * g * g : 1 - Math.pow(-2 * g + 2, 3) / 2;
+        var g = f;      /* the slide follows the whole step (the scroll step itself is eased), so it never sits still and then jumps */
         shift = stops[si] + (stops[si + 1] - stops[si]) * g;
       }
       track.style.transform = 'translate3d(' + (-shift).toFixed(1) + 'px,0,0)';
