@@ -6548,3 +6548,64 @@ a.ctile:hover { transform: translateY(-4px); color: var(--ink); box-shadow: 0 26
 .tile, .tile:hover, .tile:focus-visible { color: #F7F2EA; }
 .tile:hover .tile__t, .tile:focus-visible .tile__t { color: #F7F2EA; }
 .tile:hover .tile__n, .tile:hover .go { color: var(--copper-light); }
+
+/* ===== Home: quick-enquiry pop-up (bottom right, above the call and WhatsApp buttons) ===== */
+.quick {
+  position: fixed; right: 20px; bottom: 164px; z-index: 95; width: min(330px, calc(100vw - 40px));
+  padding: 22px 20px 18px; border-radius: 22px; background: var(--navy); color: var(--ivory);
+  box-shadow: 0 30px 60px -22px rgba(8, 12, 22, .6);
+  opacity: 0; transform: translateY(14px); transition: opacity .4s ease, transform .5s var(--ease-out);
+}
+.quick[hidden] { display: none; }
+.quick.is-in { opacity: 1; transform: none; }
+.quick__x { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(245, 240, 232, .08); color: var(--ivory); font-size: 22px; line-height: 1; cursor: pointer; transition: background .25s ease; }
+.quick__x:hover { background: rgba(245, 240, 232, .18); }
+.quick__eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--copper-light); }
+.quick__t { margin: 0; font-family: var(--font-head); font-size: 24px; font-weight: 400; line-height: 1.15; color: var(--ivory); }
+.quick__p { margin: 8px 0 14px; font-size: 14px; line-height: 1.5; color: #C9CED9; }
+.quick__opts { display: grid; gap: 8px; }
+.quick__opt { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 14px; background: rgba(245, 240, 232, .07); color: var(--ivory); text-decoration: none; transition: background .25s ease, transform .3s var(--ease-out); }
+.quick__opt:hover, .quick__opt:focus-visible { background: var(--copper); color: var(--navy); transform: translateX(-3px); }
+.quick__ic { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(237, 183, 149, .18); color: var(--copper-light); transition: background .25s ease, color .25s ease; }
+.quick__ic svg { width: 20px; height: 20px; }
+.quick__opt:hover .quick__ic, .quick__opt:focus-visible .quick__ic { background: var(--navy); color: var(--copper-light); }
+.quick__tx { display: grid; gap: 1px; min-width: 0; }
+.quick__tx b { font-size: 15px; font-weight: 600; }
+.quick__tx small { font-size: 12.5px; color: #C9CED9; transition: color .25s ease; }
+.quick__opt:hover small, .quick__opt:focus-visible small { color: var(--navy); }
+@media (max-width: 700px) { .quick { right: 14px; bottom: 150px; width: min(310px, calc(100vw - 28px)); padding: 18px 16px 14px; } .quick__p { margin-bottom: 10px; } .quick__t { font-size: 22px; } }
+@media (max-height: 640px) { .quick__p { display: none; } .quick { bottom: 150px; } }
+@media (prefers-reduced-motion: reduce) { .quick { transition: none; } }
+
+/* Quick-enquiry launcher: a round button above the call button on the home page, so the pop-up can always be opened again */
+.quick-fab { position: fixed; right: 20px; bottom: 156px; z-index: 90; width: 56px; height: 56px; border-radius: 50%; border: 0; display: inline-flex; align-items: center; justify-content: center; background: var(--copper); color: var(--navy); cursor: pointer; box-shadow: 0 10px 26px rgba(8, 12, 22, .3); transition: transform .35s var(--ease-out), background .3s ease, opacity .35s ease; }
+.quick-fab:hover { transform: translateY(-3px); background: var(--copper-light); }
+.quick-fab svg { width: 24px; height: 24px; }
+.quick-fab__tip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (min-width: 901px) and (hover: hover) {
+  .quick-fab__tip { position: absolute; right: calc(100% + 14px); top: 50%; width: auto; height: auto; overflow: visible; clip: auto; padding: 11px 18px; border-radius: 14px; background: var(--navy); color: var(--ivory); font-size: 15px; font-weight: 600; box-shadow: 0 14px 30px -12px rgba(8, 12, 22, .55); opacity: 0; transform: translate(10px, -50%); pointer-events: none; transition: opacity .25s ease, transform .35s var(--ease-out); }
+  .quick-fab:hover .quick-fab__tip, .quick-fab:focus-visible .quick-fab__tip { opacity: 1; transform: translate(0, -50%); }
+}
+body.hs-on .quick-fab { opacity: 0; pointer-events: none; transform: translateY(12px); }
+/* the pop-up now sits above the launcher */
+.quick { bottom: 224px; }
+@media (max-width: 700px) { .quick { bottom: 216px; } }
+@media (max-height: 640px) { .quick { bottom: 216px; } }
+
+/* Services strip on tall phones: fill the screen (bigger photo and text) instead of floating in empty space */
+@media (max-width: 860px) and (min-height: 781px) {
+  :root { --hsh: min(32svh, 310px); }
+  .hs__head .h2 { font-size: 26px; }
+  .hs__t { font-size: 22px; }
+  .hs__body p { font-size: 15px; }
+}
+@media (max-width: 860px) and (min-height: 900px) {
+  :root { --hsh: min(38svh, 380px); }
+  .hs__pin { padding-top: calc(var(--header-h) + 22px); gap: 18px; }
+  .hs__head .h2 { font-size: 28px; }
+  .hs__count b { font-size: 46px; }
+  .hs__t { font-size: 25px; }
+  .hs__body { padding-top: 26px; }
+  .hs__body p { font-size: 16px; line-height: 1.55; }
+  .hs__go.btn { --kh: 46px; font-size: 15.5px; }
+}

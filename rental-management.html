@@ -19,9 +19,9 @@
 <link rel="preload" href="assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/libre-caslon-text-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=a498a194">
+<link rel="stylesheet" href="assets/css/style.css?v=e08edee4">
 <script src="assets/js/config.js" defer></script>
-<script src="assets/js/main.js?v=9907f432" defer></script>
+<script src="assets/js/main.js?v=33c0fc2d" defer></script>
 <script src="assets/js/analytics.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://poience.com/"},{"@type":"ListItem","position":2,"name":"Rental Management","item":"https://poience.com/rental-management.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Rental Management","serviceType":"Rental Management","description":"Rental management for property owners in Chennai: tenant sourcing, owner and tenant due diligence, onboarding, rent handling when required and vacancy support.","provider":{"@type":"Organization","name":"POIENCE Private Limited","url":"https://poience.com/"},"areaServed":{"@type":"City","name":"Chennai"},"url":"https://poience.com/rental-management.html"}</script>
@@ -382,7 +382,7 @@
             </svg>
             <div class="container ft">
                 <div class="ft__brand"><img src="assets/img/brand/poience-logo.webp" alt="POIENCE" width="440"
-                        height="232" loading="lazy">
+                        height="232" decoding="async">
                     <p>A technology-driven property management company simplifying how properties are rented, managed
                         and maintained.</p>
                     <p class="ft__loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
@@ -448,5 +448,17 @@
             <path
                 d="M7 4h3l1.5 4-2 1.3a10 10 0 0 0 5.2 5.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 5 6a2 2 0 0 1 2-2Z" />
         </svg><span class="call-fab__n">+91 99404 23352</span></a>
+    <button class="quick-fab" type="button" aria-controls="quick" aria-expanded="false" aria-label="Open quick enquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><span class="quick-fab__tip">Quick enquiry</span></button>
+    <aside class="quick" id="quick" aria-label="Quick enquiry" hidden>
+        <button class="quick__x" type="button" aria-label="Close quick enquiry">×</button>
+        <p class="quick__eyebrow">Quick enquiry</p>
+        <h2 class="quick__t">How can we help?</h2>
+        <p class="quick__p">Choose one and we will open the right form.</p>
+        <div class="quick__opts">
+            <a class="quick__opt" href="contact.html?type=owner-registration#enquiry-form" data-track="quick-owner"><span class="quick__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="quick__tx"><b>I am an owner</b><small>Rent out or manage my property</small></span></a>
+            <a class="quick__opt" href="contact.html?type=tenant-home#enquiry-form" data-track="quick-tenant"><span class="quick__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span><span class="quick__tx"><b>I am a tenant</b><small>Find a home or plan my move-out</small></span></a>
+            <a class="quick__opt" href="contact.html#enquiry-form" data-track="quick-support"><span class="quick__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/></svg></span><span class="quick__tx"><b>Something else</b><small>Support or any other question</small></span></a>
+        </div>
+    </aside>
 </body>
 </html>

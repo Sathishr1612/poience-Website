@@ -8,8 +8,12 @@ The website form posts to a small Google Apps Script. It stores each enquiry as 
 3. Open **Project Settings > Script properties** and add:
    | Property | Value |
    |---|---|
-   | `INFO_EMAIL` | the confirmed Info email on the poience.com domain (new customer enquiries go here) |
-   | `SUPPORT_EMAIL` | `support@poience.com` once it is confirmed active (existing customer support goes here) |
+   | `INFO_EMAIL` | **required.** The main Info inbox. Also the fallback for any inbox below that is empty |
+   | `SUPPORT_EMAIL` | existing owner / tenant support |
+   | `MAINTENANCE_EMAIL` | property maintenance requests |
+   | `ENQUIRY_EMAIL` | product enquiries, service provider registration, business partnership, general enquiries |
+   | `OWNER_EMAIL` | owner registration, property assessment, property management (and exit valuation from owners) |
+   | `TENANT_EMAIL` | tenant home requirements, notice period, Earn While You Exit (and exit valuation from tenants) |
    | `SHEET_ID` | optional. Only needed if the script is not attached to the Sheet |
 4. Run the function `checkSetup` once and approve the permissions (Sheets and Gmail send). It only logs the settings, and sends nothing.
 
@@ -20,9 +24,12 @@ The website form posts to a small Google Apps Script. It stores each enquiry as 
 4. Paste it into `assets/js/config.js` as `ENQUIRY_ENDPOINT`, then publish the site.
 5. Every time you change `Code.gs`, use **Deploy > Manage deployments > Edit > New version**, otherwise the live URL keeps running the old code.
 
+Each enquiry is sent to **one** inbox only, chosen by its type (the table above). The routing list is `ROUTES` at the top of `Code.gs`: to change where a type goes, edit that list and publish a new version.
+
 ## 3. Test before launch (do all of these)
 - [ ] Submit a **new owner** enquiry: one row appears, the reference (`POI-yymmdd-0001`) is shown on the thank-you page, the Info email receives it.
-- [ ] Submit an **existing owner/tenant support** enquiry: it goes to the Support email, not the Info email.
+- [ ] Submit one enquiry of **each kind** (owner, tenant, maintenance, support, product/general): each reaches only its own inbox, and nothing is sent to the others.
+- [ ] Leave one inbox property empty and submit its kind: it arrives in the Info inbox instead (nothing is lost).
 - [ ] Give an email address: the customer acknowledgement arrives.
 - [ ] Double-click Send: still only one row.
 - [ ] Type `=1+1` as the name: the Sheet shows the text, not a calculated value.

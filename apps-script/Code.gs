@@ -6,7 +6,7 @@
  *   2. ignores a repeated submission (same idempotency key) and returns the same reference
  *   3. writes exactly ONE row to the private Google Sheet
  *   4. creates the enquiry reference only after the row is stored
- *   5. emails the right team (new customers -> INFO_EMAIL, existing customers -> SUPPORT_EMAIL)
+ *   5. emails ONE matching inbox (see ROUTES below: maintenance, support, owner, tenant, enquiry, info). Any inbox that is not set falls back to INFO_EMAIL
  *   6. emails an acknowledgement to the customer if they gave an email address
  *
  * Setup is in apps-script/README.md. Emails and the sheet ID are stored in Script Properties, never in the website code.
@@ -19,6 +19,22 @@ var TYPES = {
   'support-owner': 'Existing owner support', 'support-tenant': 'Existing tenant support'
 };
 var EXISTING = { 'support-owner': 1, 'support-tenant': 1 };
+
+/* Which inbox receives which enquiry. Values are Script Property names. A request goes to exactly one inbox, never to all of them.
+   If that property is empty, the enquiry goes to INFO_EMAIL instead, so nothing is lost while the other mailboxes are being created. */
+var ROUTES = {
+  'property-maintenance': 'MAINTENANCE_EMAIL',
+  'support-owner': 'SUPPORT_EMAIL', 'support-tenant': 'SUPPORT_EMAIL',
+  'owner-registration': 'OWNER_EMAIL', 'property-assessment': 'OWNER_EMAIL', 'property-management': 'OWNER_EMAIL',
+  'tenant-home': 'TENANT_EMAIL', 'notice-period': 'TENANT_EMAIL', 'earn-while-you-exit': 'TENANT_EMAIL',
+  'exit-valuation': 'BY_ROLE',                       // owner -> OWNER_EMAIL, tenant -> TENANT_EMAIL
+  'product-enquiry': 'ENQUIRY_EMAIL', 'provider-registration': 'ENQUIRY_EMAIL', 'business-partnership': 'ENQUIRY_EMAIL', 'general-enquiry': 'ENQUIRY_EMAIL'
+};
+function route_(d, props) {
+  var key = ROUTES[d.type] || 'INFO_EMAIL';
+  if (key === 'BY_ROLE') key = (String(d.role).toLowerCase() === 'tenant') ? 'TENANT_EMAIL' : 'OWNER_EMAIL';
+  return props.getProperty(key) || props.getProperty('INFO_EMAIL') || '';
+}
 var COLUMNS = ['Timestamp', 'Reference', 'Customer relationship', 'Customer type', 'Enquiry type', 'Full name', 'Mobile', 'Email', 'Contact method', 'Contact time',
   'Property location', 'Building', 'Property type', 'Configuration', 'Furnishing', 'Property status', 'Expected rent', 'Available from',
   'Preferred location', 'Budget', 'Move-in date', 'Parking', 'Current address', 'Move-out date', 'Owner details',
@@ -45,7 +61,7 @@ function doPost(e) {
     var n = Number(props.getProperty('COUNTER') || '0') + 1;
     var ref = 'POI-' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyMMdd') + '-' + ('0000' + n).slice(-4);
     var existing = !!EXISTING[d.type];
-    var to = existing ? props.getProperty('SUPPORT_EMAIL') : props.getProperty('INFO_EMAIL');
+    var to = route_(d, props);
     var row = [new Date(), ref, existing ? 'Existing customer' : 'New customer', d.role, TYPES[d.type], d.name, d.mobile, d.email, d.contact_method, d.contact_time,
       d.location, d.building, d.property_type, d.configuration, d.furnishing, d.property_status, d.expected_rent, d.available_date,
       d.pref_location, d.budget, d.movein_date, d.parking, d.current_address, d.moveout_date, d.owner_details,
@@ -140,7 +156,8 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
 /** Run once from the editor to check configuration (sends nothing). */
 function checkSetup() {
   var p = PropertiesService.getScriptProperties();
-  Logger.log('INFO_EMAIL: ' + (p.getProperty('INFO_EMAIL') || 'NOT SET'));
-  Logger.log('SUPPORT_EMAIL: ' + (p.getProperty('SUPPORT_EMAIL') || 'NOT SET'));
+  ['INFO_EMAIL', 'SUPPORT_EMAIL', 'MAINTENANCE_EMAIL', 'ENQUIRY_EMAIL', 'OWNER_EMAIL', 'TENANT_EMAIL'].forEach(function (k) {
+    Logger.log(k + ': ' + (p.getProperty(k) || (k === 'INFO_EMAIL' ? 'NOT SET (required)' : 'not set (falls back to INFO_EMAIL)')));
+  });
   Logger.log('SHEET_ID: ' + (p.getProperty('SHEET_ID') || '(using the sheet this script is attached to)'));
 }

@@ -145,11 +145,17 @@
     var hsTick = function () {
       hsRaf = null;
       var d = hsTarget - hsCur;
-      hsCur = Math.abs(d) < 0.0004 ? hsTarget : hsCur + d * 0.1;
+      hsCur = Math.abs(d) < 0.0004 ? hsTarget : hsCur + d * (window.innerWidth <= 860 ? 0.2 : 0.1); /* phones follow the finger more closely */
       var max = track.scrollWidth - pin.clientWidth, base = cards[0].offsetLeft;
       var tg = cards.map(function (c) { return c.offsetLeft - base; }), k = tg.findIndex(function (t) { return t > max; });
       if (k > 0) { var from = tg[k - 1], n = tg.length - k; for (var j = k; j < tg.length; j++) tg[j] = from + (max - from) * (j - k + 1) / n; }
-      var shift = hsCur * max;
+      var shift = hsCur * max, forced = -1;
+      if (window.innerWidth > 860) {
+        /* desktop: every card gets an even share of the scroll, so the counter always steps 01, 02, 03, 04, 05 in order */
+        var nC = tg.length, uu = (nC - 1) * Math.max(0, Math.min(1, (hsCur - 0.05) / 0.9)), i0 = Math.min(nC - 2, Math.floor(uu));
+        shift = tg[i0] + (tg[i0 + 1] - tg[i0]) * (uu - i0);
+        forced = Math.round(uu);
+      }
       if (window.innerWidth <= 860) {
         /* phones: settle on each card, then glide to the next */
         var stops = tg.slice(); if (stops[stops.length - 1] < max - 1) stops.push(max);
@@ -161,6 +167,7 @@
       bar.style.transform = 'scaleX(' + hsCur.toFixed(4) + ')';
       var centre = pin.clientWidth * 0.42, best = 0, bestD = 1e9;
       tg.forEach(function (t, i) { var dd = Math.abs(shift - t); if (dd < bestD) { bestD = dd; best = i; } });
+      if (forced >= 0) best = forced;
       var mids = cards.map(function (c) { var b = c.getBoundingClientRect(); return b.left + b.width / 2; });
       cards.forEach(function (c, i) {
         c.querySelector('img').style.setProperty('--px', (-(mids[i] - centre) * 0.06).toFixed(1) + 'px');
@@ -652,4 +659,48 @@
     /* if copying is blocked the number is already on screen, so nothing else is needed */
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(number.split(" ").join("")).then(done, function () {});
   });
+})();
+
+/* Home: quick-enquiry pop-up. It opens once per visit after a few seconds and can always be opened again with the round button above the call button. */
+(function () {
+  'use strict';
+  var box = document.getElementById('quick'), fab = document.querySelector('.quick-fab');
+  if (!box) return;
+  var KEY = 'poience_quick_closed', closeBtn = box.querySelector('.quick__x'), timer, open = false;
+  function remember() { try { window.sessionStorage.setItem(KEY, '1'); } catch (e) { /* ignore */ } }
+  function setOpen(on, byUser) {
+    if (on === open) return;
+    open = on;
+    if (fab) fab.setAttribute('aria-expanded', String(on));
+    if (on) {
+      box.hidden = false;
+      window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { box.classList.add('is-in'); }); });
+    } else {
+      box.classList.remove('is-in');
+      setTimeout(function () { if (!open) box.hidden = true; }, 450);
+      if (byUser && fab) fab.focus();
+    }
+  }
+  var seen = false;
+  try { seen = !!window.sessionStorage.getItem(KEY); } catch (e) { /* storage blocked: still show it once */ }
+  /* only the home page opens it by itself; every other page just shows the round button */
+  var story = document.querySelector('.story');
+  if (!seen && story) {
+    if (window.matchMedia('(max-width: 700px)').matches && 'IntersectionObserver' in window) {
+      /* phones: the pop-up would cover the hero headings, so it waits until the visitor has scrolled past the hero */
+      new IntersectionObserver(function (es, io) {
+        var e = es[es.length - 1];
+        if (!e.isIntersecting && e.boundingClientRect.bottom < 0) {
+          io.disconnect();
+          timer = setTimeout(function () { if (!document.body.classList.contains('menu-open')) setOpen(true); }, 900);
+        }
+      }).observe(story);
+    } else {
+      timer = setTimeout(function () { if (!document.body.classList.contains('menu-open')) setOpen(true); }, 7000);
+    }
+  }
+  closeBtn.addEventListener('click', function () { clearTimeout(timer); remember(); setOpen(false, true); });
+  if (fab) fab.addEventListener('click', function () { clearTimeout(timer); if (open) { remember(); setOpen(false, false); } else { setOpen(true); } });
+  box.addEventListener('click', function (e) { if (e.target.closest('a')) remember(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { remember(); setOpen(false, true); } });
 })();

@@ -248,6 +248,10 @@ function cards(items) {
 function note(t) { return `<p class="softnote">${t}</p>`; }
 
 /* ---------- assemble ---------- */
+/* pages where the quick-enquiry button is not shown (the form page itself and the thank-you page) */
+const QUICK_SKIP = ['contact.html', 'thank-you.html'];
+const RE_QUICK = /\s*<button class="quick-fab"[\s\S]*?<\/aside>/;
+function fabsFor(file) { const f = tpl().fabs.trim(); return QUICK_SKIP.indexOf(file) > -1 ? f.replace(RE_QUICK, '') : f; }
 function page(p) {
   const html = `${head(p)}
 <body>
@@ -260,7 +264,7 @@ ${p.body.replace(/(<figure class="frame[^"]*ratio-54[^"]*">[\s\S]*?<\/figure>)/g
 ${p.cta ? ctaBand(p.cta) : ''}
 ${footerSite()}
 </footer>
-${tpl().fabs.trim()}
+${fabsFor(p.file)}
 </body>
 </html>
 `;

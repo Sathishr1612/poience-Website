@@ -34,5 +34,14 @@ Private client files (PDFs, proposals, ZIPs, originals, unapproved photos, backu
 ## Deploying
 Only website files should be public. `.github/workflows/pages.yml` publishes `*.html`, `robots.txt`, `sitemap.xml` and `assets/` only (never `src/`, `tools/`, `apps-script/`, `node_modules/` or docs). Set Pages source to "GitHub Actions" and run the workflow. Do not change DNS or email settings without approval.
 
+## Going live on Hostinger (domain on GoDaddy)
+This is a static site, so Hostinger only needs the website files. The GitHub Pages workflow is just for the demo.
+1. Set the real domain in `tools/config.js` (`SITE_URL`), then run `npm run build`. This updates the canonical links, sitemap, robots and social tags.
+2. Upload these to the hosting root (`public_html`) with hPanel File Manager or FTP: all `*.html`, `robots.txt`, `sitemap.xml` and the whole `assets/` folder. Do **not** upload `src/`, `tools/`, `apps-script/`, `node_modules/` or the docs.
+3. Point the GoDaddy domain at Hostinger: either change the domain nameservers to the two Hostinger gives you, or keep GoDaddy DNS and set the A record to the Hostinger server IP. If the nameservers move to Hostinger, create the website mailboxes there so the mail records (MX) are created automatically. If DNS stays at GoDaddy, copy Hostinger's MX records into GoDaddy instead.
+4. Create the mailboxes (info, support, maintenance, enquiry, owner, tenant) in hPanel > Emails, then put the addresses in the Apps Script **Script properties** (see `apps-script/README.md`). Each form type is routed to one matching inbox.
+5. Add the Apps Script `/exec` URL to `assets/js/config.js`, upload again, and run the test list in `apps-script/README.md`.
+Do not share passwords in chat or email: create each login yourself or use the hosting provider's invite/transfer feature.
+
 ## Brand
 Navy `#131E30`, copper `#D29774` (light `#EDB795`), ivory `#F5F0E8`, sand `#EAE2D4`. Headings in Libre Caslon Text, body in Inter.
