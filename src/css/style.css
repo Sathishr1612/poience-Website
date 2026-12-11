@@ -6609,3 +6609,6 @@ body.hs-on .quick-fab { opacity: 0; pointer-events: none; transform: translateY(
   .hs__body p { font-size: 16px; line-height: 1.55; }
   .hs__go.btn { --kh: 46px; font-size: 15.5px; }
 }
+
+/* the pop-up steps out of the way while the services strip is on screen (like the round buttons do) */
+body.hs-on .quick { opacity: 0 !important; pointer-events: none !important; transform: translateY(12px) !important; }

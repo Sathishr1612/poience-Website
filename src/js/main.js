@@ -15,6 +15,109 @@
     return function () { if (near) return fn.apply(this, arguments); };
   };
 
+  /* One scroll gesture = one step. Inside a pinned, scroll-driven section a wheel turn, a swipe or a key press moves exactly one step
+     (one hero stage, one service card) with a short animated scroll; at the first and last step the page scrolls on normally.
+     cfg: { section, pin, targets: function () -> sorted progress values 0..1 }. With reduced motion the step is an instant jump. */
+  window.POIENCE_stepper = function (cfg) {
+    var section = cfg.section, pin = cfg.pin;
+    var anim = null, animating = false, quietUntil = 0, lastWheel = 0, consumed = false, lastInput = 0, prevInside = false, prevY = window.pageYOffset;
+    var ty0 = null, tx0 = null, tmode = 'native';
+    function geo() {
+      var r = section.getBoundingClientRect(), span = section.offsetHeight - pin.offsetHeight, top = r.top + window.pageYOffset;
+      return { top: top, span: span, p: span > 0 ? (window.pageYOffset - top) / span : 0, inside: span > 0 && r.top <= 2 && r.bottom >= window.innerHeight - 2 };
+    }
+    function jump(y) {
+      /* the page uses smooth anchor scrolling; steps are animated by hand, so switch it off for the instant jumps */
+      var de = document.documentElement, old = de.style.scrollBehavior;
+      quietUntil = Date.now() + 150;              // the scroll event this causes must not trigger the fling guard
+      de.style.scrollBehavior = 'auto';
+      window.scrollTo(0, y);
+      de.style.scrollBehavior = old;
+    }
+    function animateTo(y) {
+      if (reduceMotion) { jump(y); return; }      /* reduced motion: still one step per gesture, but without the animated scroll */
+      var y0 = window.pageYOffset, dist = y - y0, dur = Math.min(1100, 600 + Math.abs(dist) * 0.22), t0 = performance.now();
+      animating = true;
+      if (anim) cancelAnimationFrame(anim);
+      (function frame(t) {
+        var k = Math.min(1, (t - t0) / dur);
+        k = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        jump(y0 + dist * k);
+        if (t - t0 < dur) anim = requestAnimationFrame(frame); else { jump(y); animating = false; anim = null; }
+      })(t0);
+    }
+    function nextTarget(g, dir) {
+      var t = cfg.targets(), i;
+      if (dir > 0) { for (i = 0; i < t.length; i++) if (t[i] > g.p + 0.004) return t[i]; }
+      else { for (i = t.length - 1; i >= 0; i--) if (t[i] < g.p - 0.004) return t[i]; }
+      return null;
+    }
+    function canStep(dir) { var g = geo(); return g.inside && nextTarget(g, dir) !== null; }
+    function step(dir) {
+      var g = geo();
+      if (!g.inside) return false;
+      var nx = nextTarget(g, dir);
+      if (nx === null) return false;
+      animateTo(g.top + nx * g.span);
+      return true;
+    }
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (Date.now() - lastInput > 400) { prevInside = geo().inside; prevY = window.pageYOffset; }
+      lastInput = Date.now();
+      if (!geo().inside) return;
+      var now = performance.now(), fresh = now - lastWheel > 140;
+      lastWheel = now;
+      if (animating) { e.preventDefault(); return; }
+      if (!fresh) { if (consumed) e.preventDefault(); return; }      // the tail of a gesture that already moved one step
+      consumed = false;
+      if (step(e.deltaY > 0 ? 1 : -1)) { consumed = true; e.preventDefault(); }
+    }, { passive: false });
+    window.addEventListener('touchstart', function (e) {
+      prevInside = geo().inside; prevY = window.pageYOffset;
+      lastInput = Date.now();
+      if (e.touches.length !== 1 || !geo().inside) { tmode = 'native'; return; }
+      tmode = 'pending'; ty0 = e.touches[0].clientY; tx0 = e.touches[0].clientX;
+    }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      if (animating && tmode !== 'native') { e.preventDefault(); return; }
+      if (tmode !== 'pending' && tmode !== 'hijack') return;
+      var dy = ty0 - e.touches[0].clientY, dx = tx0 - e.touches[0].clientX;
+      if (tmode === 'pending') {
+        if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return;
+        if (Math.abs(dx) > Math.abs(dy) || !canStep(dy > 0 ? 1 : -1)) { tmode = 'native'; return; }
+        tmode = 'hijack';
+      }
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    window.addEventListener('touchend', function (e) {
+      if (tmode !== 'hijack') { tmode = 'native'; return; }
+      tmode = 'native';
+      var dy = ty0 - e.changedTouches[0].clientY;
+      if (Math.abs(dy) > 24 && !animating) step(dy > 0 ? 1 : -1);
+    }, { passive: true });
+    window.addEventListener('keydown', function (e) {
+      var k = e.key, tg = e.target && e.target.tagName;
+      if (e.altKey || e.ctrlKey || e.metaKey || tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+      var dir = (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey && tg !== 'BUTTON' && tg !== 'A')) ? 1 : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) ? -1 : 0;
+      if (!dir) return;
+      lastInput = Date.now();
+      if (animating) { e.preventDefault(); return; }
+      if (step(dir)) e.preventDefault();
+    });
+    /* a fast fling that reaches the section from outside would carry straight through it: stop it at the first (or last) step */
+    window.addEventListener('scroll', function () {
+      var y = window.pageYOffset;
+      if (animating || Date.now() < quietUntil || Date.now() - lastInput > 1200) { prevInside = geo().inside; prevY = y; return; }
+      var g = geo();
+      if (!prevInside && g.inside) {
+        if (y > prevY && g.p > 0.02) jump(g.top);
+        else if (y < prevY) { var tl = cfg.targets(), last = tl[tl.length - 1]; if (g.p > last + 0.004) jump(g.top + last * g.span); }
+      }
+      prevInside = geo().inside; prevY = window.pageYOffset;
+    }, { passive: true });
+  };
+
   /* ---------- Header: scrolled state + mobile menu ---------- */
   var header = document.querySelector('.site-header');
   var toggle = document.querySelector('.menu-toggle');
@@ -190,6 +293,18 @@
     vp.addEventListener('scroll', dotSync, { passive: true });
     dotSync();
     window.addEventListener('scroll', window.POIENCE_gate(hs, hsMeasure), { passive: true });
+    /* services strip: one scroll gesture = one card (phones also get a last step for the "All services" panel) */
+    var hsTargets = function () {
+      var n = cards.length, out = [], k;
+      if (window.innerWidth > 860) { for (k = 0; k < n; k++) out.push(k === 0 ? 0 : 0.05 + 0.9 * k / (n - 1)); return out; }
+      var max = track.scrollWidth - pin.clientWidth, base = cards[0].offsetLeft;
+      var tg = cards.map(function (c) { return c.offsetLeft - base; }), kk = tg.findIndex(function (t) { return t > max; });
+      if (kk > 0) { var from = tg[kk - 1], m = tg.length - kk; for (var j = kk; j < tg.length; j++) tg[j] = from + (max - from) * (j - kk + 1) / m; }
+      var S = tg.length + (tg[tg.length - 1] < max - 1 ? 1 : 0);
+      for (k = 0; k < S; k++) out.push(k / (S - 1));
+      return out;
+    };
+    if (window.POIENCE_stepper) window.POIENCE_stepper({ section: hs, pin: pin, targets: hsTargets });
     window.addEventListener('resize', hsMeasure);
     hsMeasure();
   }
@@ -360,6 +475,8 @@
     }
   }
   window.addEventListener('scroll', window.POIENCE_gate(story, measure), { passive: true });
+  /* hero: one scroll gesture = one stage (scroll positions where each stage's animation is complete) */
+  if (window.POIENCE_stepper) window.POIENCE_stepper({ section: story, pin: stage, targets: function () { return [0, 0.20, 0.34, 0.52, 0.66, 0.815, 0.95]; } });
   window.addEventListener('resize', measure);
   measure();
   render(0);
